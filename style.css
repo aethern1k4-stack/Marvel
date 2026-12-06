@@ -2,12 +2,40 @@ header { padding: 20px; }
 
 @font-face {
     font-family: "MainDisplayFont";
-    src: url("fonts/Anton-Regular.ttf")
+    src: url("fonts/Anton-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-height: normal;
+    font-famil: swap;
+
 }
 
 body {
     margin: 0;
     background: #0e0e12;
     color: white;
-    font-family:
+    font-family: "MainDisplayFont", Impact, sans-serif;
+
+}
+
+#scroller {
+    overflow-y: hidden;
+    overflow-x: auto;
+}
+
+#track {
+    display: flex;
+    width: max-content;
+    padding: 50px;
+
+}
+
+.item { width: 275px; flex: none; }
+
+.card {
+    background: #1a1a21;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 16px;
+    margin-right: 16px;
+
 }
