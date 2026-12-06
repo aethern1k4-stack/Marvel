@@ -1,0 +1,13 @@
+header { padding: 20px; }
+
+@font-face {
+    font-family: "MainDisplayFont";
+    src: url("fonts/Anton-Regular.ttf")
+}
+
+body {
+    margin: 0;
+    background: #0e0e12;
+    color: white;
+    font-family:
+}
