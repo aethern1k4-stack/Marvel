@@ -3,6 +3,15 @@ const fortrack = document.getElementById("track");
 
 let thaorder = "chrono";
 let allornah = "all";
+let watchedmovies = JSON.parse(localStorage.getItem("watchedmovie") || "[]");
+
+function countinghowmanymovieswatched() {
+    const completed = MCU.filter( d => watchedmovies.includes(d.title)).length;
+    document.getElementById("count").textContent = `${completed} / ${MCU.length} watchedmovies`;
+    document.getElementById("fill").style.width = (completed / MCU.length * 100) +  "%";
+}
+
+
 
 function render() {
     let mainline = [...MCU];
@@ -11,20 +20,19 @@ function render() {
         mainline.sort((a,b) => a.release.localeCompare(b.release));
 
     }
-
     if (allornah !== "all") {
         mainline = mainline.filter(d => d.format === allornah);
 
     }
 
     fortrack.innerHTML = mainline.map(d => `
-        <div class="item">
+        <div class="item ${d.format} ${watched.includes(d.title) ? "watchedmovies" : ""} ${d.title === "Avengers: Doomsday" ? "finale" : ""}" data-title="${d.title}">
             <div class="card">${d.title}</div>
         </div>
     `).join("");
 
     document.getElementById("scroller").scrollLeft = 0;
-
+    countinghowmanymovieswatched();
 }
 
 document.getElementById("controls").addEventListener("click", e => {
@@ -40,5 +48,22 @@ document.getElementById("controls").addEventListener("click", e => {
         
     render();
 });
+
+
+fortrack.addEventListener("click", e=>{
+    const card = e.target.closest(".card");
+    if (!card) return;
+
+    const item = card.closest(".item");
+    const tile = item.dataset.tile;
+
+    if (watchedmovies.includes(tile)) watched = watched.filter(t => t !== tile);
+    else watchedmovies.push(tile);
+
+    localStorage.setItem("watchedmovies", JSON.stringify(watchedmovies));
+    item.classList.toggle("watchedmovies");
+    countinghowmanymovieswatched();
+});
+
 
 render();

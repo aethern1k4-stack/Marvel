@@ -1,11 +1,11 @@
 const MCU = [
-    { title: "Captain America: The First Avenger", format: "series", release: "2011-07" },
-    { title: "X Men", format: "series", release: "2000-07" },
+    { title: "Captain America: The First Avenger", format: "film", release: "2011-07" },
+    { title: "X Men", format: "film", release: "2000-07" },
     { title: "X-2: X-Men United", format: "film", release: "2003-05" },
     { title: "Iron Man", format: "film", release: "2008-05" },
     { title: "Iron Man 2", format: "film", release: "2010-05" },
     { title: "Thor", format: "film", release: "2011-05" },
-    { title: "The Avengers", format: "  film", release: "2012-05" },
+    { title: "The Avengers", format: "film", release: "2012-05" },
     { title: "Iron Man 3", format: "film", release: "2013-05" },
     { title: "Thor: The Dark World", format: "film", release: "2013-11" },
     { title: "Spider-Man: Homecoming", format: "", release: "2017-07" },
@@ -22,7 +22,7 @@ const MCU = [
     { title: "Loki S2", format: "series", release: "2023-10" },
     { title: "Deadpool and Wolverine", format: "film", release: "2024-07" },
     { title: "Captain America: Brave New World", format: "film", release: "2025-02" },
-    { title: "Thunderbolts", format: "film", release: "2025-05" },
+    { title: "Thunderbolts*", format: "film", release: "2025-05" },
     { title: "The Fantastic Four: First Steps", format: "film", release: "2025-07" },
 
 ];
