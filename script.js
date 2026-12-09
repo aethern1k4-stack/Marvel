@@ -55,7 +55,7 @@ fortrack.addEventListener("click", e=>{
     if (!card) return;
 
     const item = card.closest(".item");
-    const tile = item.dataset.tile;
+    const tile = item.dataset.title;
 
     if (watchedmovies.includes(tile)) watched = watched.filter(t => t !== tile);
     else watchedmovies.push(tile);
