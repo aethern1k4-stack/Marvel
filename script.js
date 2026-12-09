@@ -3,11 +3,11 @@ const fortrack = document.getElementById("track");
 
 let thaorder = "chrono";
 let allornah = "all";
-let watchedmovies = JSON.parse(localStorage.getItem("watchedmovie") || "[]");
+let watchedmovies = JSON.parse(localStorage.getItem("watchedmovies") || "[]");
 
 function countinghowmanymovieswatched() {
     const completed = MCU.filter( d => watchedmovies.includes(d.title)).length;
-    document.getElementById("count").textContent = `${completed} / ${MCU.length} watchedmovies`;
+    document.getElementById("count").textContent = `${completed} / ${MCU.length} watched`;
     document.getElementById("fill").style.width = (completed / MCU.length * 100) +  "%";
 }
 
@@ -26,7 +26,7 @@ function render() {
     }
 
     fortrack.innerHTML = mainline.map(d => `
-        <div class="item ${d.format} ${watched.includes(d.title) ? "watchedmovies" : ""} ${d.title === "Avengers: Doomsday" ? "finale" : ""}" data-title="${d.title}">
+        <div class="item ${d.format} ${watchedmovies.includes(d.title) ? "watched" : ""} ${d.title === "Avengers: Doomsday" ? "finale" : ""}" data-title="${d.title}">
             <div class="card">${d.title}</div>
         </div>
     `).join("");
@@ -57,13 +57,13 @@ fortrack.addEventListener("click", e=>{
     const item = card.closest(".item");
     const tile = item.dataset.title;
 
-    if (watchedmovies.includes(tile)) watched = watched.filter(t => t !== tile);
+    if (watchedmovies.includes(tile)) watchedmovies = watchedmovies.filter(t => t !== tile);
     else watchedmovies.push(tile);
 
     localStorage.setItem("watchedmovies", JSON.stringify(watchedmovies));
-    item.classList.toggle("watchedmovies");
+    item.classList.toggle("watched");
     countinghowmanymovieswatched();
 });
 
 
-render();
+render();   

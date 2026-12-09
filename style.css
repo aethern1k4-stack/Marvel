@@ -34,7 +34,6 @@ body {
 
 .item {
     position: relative;
-    width: 180px;
     flex: none;
 }
 
@@ -47,7 +46,7 @@ body {
 
 }
 
-.item { width: 275px; flex: none; }
+.item { width: 275px; }
 
 .item::after {
     content: "";
