@@ -82,6 +82,14 @@ function getthecountdown() {
     yah.textContent =`${daysleft} days ${hoursleft} hours until avengers: doomsday <3`;
 }
 
+const sidescroller = document.getElementById("scroller");
+
+sidescroller.addEventListener("wheel", e => {
+    if (Maths.abs(e.deltaY)>Maths.abs(e.deltaX)) {
+        sidescroller.scrollLeft += e.deltaY;
+        e.preventDefault();
+    }
+}, {passive:false});
 
 getthecountdown();
 setInterval(getthecountdown, 60000);

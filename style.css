@@ -1,4 +1,24 @@
-header { padding: 20px; }
+header {
+    display:flex;
+    padding: 20px;
+    justify-content: space-between;
+    align-items:center;
+    gap: 27px;
+}
+
+#header-poster{
+    height: 240px;
+    width: auto;
+    max-width: 55%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(255, 0, 25, 0.5);
+}
+
+@media (max-width: 700px) {
+    header{flex-direction:column;align-items:flex-start;}
+    #header-poster { height:auto; max-width: 100%;}
+}
 
 @font-face {
     font-family: "MainDisplayFont";
@@ -14,19 +34,24 @@ body {
     background: #0e0e12;
     color: white;
     font-family: "MainDisplayFont", Impact, sans-serif;
+    
+}
+
+html{
+    scrollbar-width: thin;
+    scrollbar-color: #ff0018 #0e0e12;
+    overflow-x:hidden;
+}
+
+#scroller,
+#poster-row{
+    scrollbar-width: thin;
+    scrollbar-color: #ff0019 #1a1a21;
 }
 
 #scroller {
     overflow-x: auto;
     overflow-y: hidden;
-}
-
-#banner {
-    display: block;
-    width: 100%;
-    max-height: 450px;
-    object-fit: cover;
-    object-position: center;
 }
 
 #track::before {
@@ -44,8 +69,8 @@ body {
     display: flex;
     width: max-content;
     position: relative;
-    height: 420px;
-    padding: 50px 0 40px;
+    height: 300px;
+    padding: 0px;
 
 }
 
