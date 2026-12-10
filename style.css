@@ -14,11 +14,11 @@ body {
     background: #0e0e12;
     color: white;
     font-family: "MainDisplayFont", Impact, sans-serif;
-    overflow-y: hidden;
 }
 
 #scroller {
     overflow-x: auto;
+    overflow-y: hidden;
 }
 
 #track::before {
