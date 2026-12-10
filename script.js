@@ -66,4 +66,24 @@ fortrack.addEventListener("click", e=>{
 });
 
 
+const DOOMSDAY = new Date("2026-12-16T00:00:00") //uk release-for me //
+
+function getthecountdown() {
+    const ms = DOOMSDAY - new Date();
+    const yah = document.getElementById("countdown");
+    
+    if (ms <= 0) {
+        yah.textContent = "Doomsday is out and RDJ is back! :D";
+        return;
+    }
+
+    const daysleft = Math.floor(ms / 86400000);
+    const hoursleft = Math.floor(ms/3600000) %24;
+    yah.textContent =`${daysleft} days ${hoursleft} hours until avengers: doomsday <3`;
+}
+
+
+getthecountdown();
+setInterval(getthecountdown, 60000);
+
 render();   
