@@ -40,7 +40,6 @@ body {
 html{
     scrollbar-width: thin;
     scrollbar-color: #ff0018 #0e0e12;
-    overflow-x:hidden;
 }
 
 #scroller,
