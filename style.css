@@ -21,6 +21,14 @@ body {
     overflow-y: hidden;
 }
 
+#banner {
+    display: block;
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    object-position: center;
+}
+
 #track::before {
     content: "";
     position: absolute;
